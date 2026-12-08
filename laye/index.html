@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Layê Beauty Salon | Especialista em loiros em Parauapebas</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="Layê Beauty Salon, da Layane Lima, especialista em loiros em Parauapebas. Mechas, luzes, selagem e matização. Agende online em três toques.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
@@ -48,6 +49,30 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .hbot h1{font-weight:500;font-size:clamp(26px,3vw,40px);line-height:1.1;max-width:720px;letter-spacing:-.02em}
 .hbot h1 .it{font-size:1.15em}
 .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hph{position:absolute;right:3vw;top:100px;bottom:130px;width:min(33vw,470px);border-radius:999px 999px 36px 36px;overflow:hidden;z-index:0;box-shadow:0 40px 90px rgba(60,40,20,.28)}
+.hph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;animation:zoom 18s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.08)}}
+.hero .wrap{position:relative;z-index:1}
+.hero .mega{position:relative;z-index:2}
+@media(min-width:1001px){.hero .htop,.hero .hbot{max-width:calc(100% - min(33vw,470px) - 40px)}.hero .hbot{flex-direction:column;align-items:flex-start}}
+.b.ph{border:0;color:#fff;min-height:260px}
+.b.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;z-index:0;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.b.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,12,.5),rgba(15,13,12,.25) 45%,rgba(15,13,12,.85));z-index:1}
+.b.ph>*:not(img){position:relative;z-index:2}
+.b.ph p{color:#E9E1D7}.b.ph .t{background:rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.b.ph:hover>img{transform:scale(1.06)}
+.gal{overflow:hidden;padding:10px 0 0}
+.gal .tr{display:flex;gap:14px;width:max-content;animation:roll 55s linear infinite}
+.gal:hover .tr{animation-play-state:paused}
+.gal img{height:clamp(240px,30vw,380px);aspect-ratio:3/4;object-fit:cover;border-radius:24px}
+.band{position:relative;min-height:80vh;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+.band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,12,0) 35%,rgba(15,13,12,.85))}
+.band .wrap{position:relative;z-index:1;padding:60px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.band h2{font-family:Unbounded;font-weight:700;font-size:clamp(36px,6vw,92px);line-height:.95;letter-spacing:-.05em;max-width:900px}
+.band h2 .it{font-weight:400}
+.faqimg{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;margin-top:30px}
+.disc{font-size:12px;color:var(--mute);text-align:center;padding:14px 0;background:var(--bg)}
 /* marquee */
 .mq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--ink);color:var(--bg)}
 .mq .tr{display:flex;gap:44px;width:max-content;animation:roll 32s linear infinite}
@@ -81,8 +106,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
 .cmp{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;user-select:none;touch-action:none;cursor:ew-resize;background:#2A1C12}
 .cmp .side{position:absolute;inset:0}
-.cmp .bef{background:radial-gradient(120% 80% at 50% 20%,#4A3222,#24170F 70%)}
-.cmp .aft{background:radial-gradient(120% 80% at 50% 20%,#FFF1CF,#E3B566 45%,#9A6A2E 90%);clip-path:inset(0 0 0 50%)}
+.cmp .bef{background:url(img/t-brown.webp) center/cover}
+.cmp .aft{background:url(img/t-platina.webp) center/cover;clip-path:inset(0 0 0 50%)}
 .cmp svg.hair{position:absolute;inset:8% 14% 0;width:72%;height:92%}
 .cmp .tag{position:absolute;top:18px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.85);color:var(--ink)}
 .cmp .tl{left:18px}.cmp .trt{right:18px}
@@ -100,7 +125,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .tons{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
 .tons::-webkit-scrollbar{display:none}
 .ton{flex:0 0 clamp(200px,22vw,260px);scroll-snap-align:start;border-radius:200px 200px 28px 28px;aspect-ratio:3/5;position:relative;overflow:hidden;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;transition:.5s}
-.ton::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(92deg,rgba(255,255,255,.0) 0 7px,rgba(255,255,255,.14) 8px 9px,rgba(0,0,0,.06) 10px 12px);mix-blend-mode:overlay}
+.ton>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ton.p::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.75))}.ton.p b,.ton.p span{z-index:2;color:#fff}.ton::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(92deg,rgba(255,255,255,.0) 0 7px,rgba(255,255,255,.14) 8px 9px,rgba(0,0,0,.06) 10px 12px);mix-blend-mode:overlay}
 .ton:hover{transform:translateY(-10px)}
 .ton b{font-family:Unbounded;font-size:20px;position:relative;letter-spacing:-.02em}
 .ton span{font-size:13px;position:relative;opacity:.8}
@@ -162,7 +187,7 @@ footer{background:var(--ink);color:var(--bg);padding:90px 0 30px;overflow:hidden
 .copy{margin-top:40px;font-size:13px;color:#8C8075;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .fab{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#1FA855;color:#fff;display:grid;place-items:center;z-index:70;box-shadow:0 12px 30px rgba(31,168,85,.4)}
 .fab svg{width:28px}
-@media(max-width:1000px){.nav a.l{display:none}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b1,.b2,.b3,.b4,.b5,.b6,.b7{grid-column:span 2;grid-row:auto}.b4{grid-column:span 1}.b3{grid-column:span 1}.ba,.book,.gift,.faq{grid-template-columns:minmax(0,1fr)}.phone{max-width:420px;margin:0 auto;width:100%}.sh{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.gift{padding:34px}}
+@media(max-width:1000px){.hph{position:relative;right:auto;top:auto;bottom:auto;width:auto;height:min(110vw,520px);margin:0 3vw 10px}.nav a.l{display:none}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b1,.b2,.b3,.b4,.b5,.b6,.b7{grid-column:span 2;grid-row:auto}.b4{grid-column:span 1}.b3{grid-column:span 1}.ba,.book,.gift,.faq{grid-template-columns:minmax(0,1fr)}.phone{max-width:420px;margin:0 auto;width:100%}.sh{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.gift{padding:34px}}
 @media(max-width:600px){.sec{padding:76px 0}.b1{min-height:420px}.b3,.b4{grid-column:span 2}.nav .lg{margin-right:6px}.mega{margin-top:30px}.big{font-size:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
@@ -178,11 +203,11 @@ footer{background:var(--ink);color:var(--bg);padding:90px 0 30px;overflow:hidden
 
 <header class="hero">
  <div class="orb o1"></div><div class="orb o2"></div>
+ <div class="hph"><img src="img/hero.webp" alt="Cliente com loiro iluminado e ondas"></div>
  <div class="wrap">
   <div class="htop rv">
    <div class="who"><div class="av"></div><div><b>Layane Lima</b><span>Especialista em loiros · Parauapebas</span></div></div>
-   <p>Mechas, luzes e selagem com diagnóstico do fio e o tom pensado para o seu rosto.</p>
-  </div>
+     </div>
   <div class="mega shine rv">loiro<span class="it" style="font-family:'Instrument Serif';font-weight:400;letter-spacing:-.02em">.</span></div>
   <div class="hbot rv">
    <h1>O seu <span class="it">melhor loiro</span> começa com quem entende de loiro.</h1>
@@ -200,20 +225,24 @@ footer{background:var(--ink);color:var(--bg);padding:90px 0 30px;overflow:hidden
  <div class="wrap">
   <div class="sh rv"><h2>Serviços pensados<br>para <span class="it">o seu loiro</span></h2><p>Toque em qualquer serviço e ele já entra selecionado na sua agenda.</p></div>
   <div class="bento">
-   <article class="b b1 dk rv" data-pick="0">
-    <svg class="strands" viewBox="0 0 300 400" fill="none" stroke-linecap="round" aria-hidden="true"><defs><linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2614"/><stop offset=".4" stop-color="#C9954A"/><stop offset="1" stop-color="#FFF1CF"/></linearGradient></defs><g stroke="url(#h1)"><path d="M60 -10C40 120 120 200 80 330S100 420 90 440" stroke-width="26"/><path d="M110 -10C90 130 170 210 125 340" stroke-width="30"/><path d="M160 -10C150 120 220 220 180 350" stroke-width="28"/><path d="M210 -10C200 140 260 210 230 340" stroke-width="22"/><path d="M250 -10C245 130 290 230 270 350" stroke-width="16"/></g></svg>
-    <span class="t" style="align-self:flex-start;position:relative">Carro-chefe</span>
+   <article class="b b1 ph rv" data-pick="0"><img src="img/longo.webp" alt="Mechas loiras longas">
+        <span class="t" style="align-self:flex-start;position:relative">Carro-chefe</span>
     <div style="position:relative"><h3>Mechas</h3><p style="margin-top:12px">Do iluminado ao platinado, com movimento, dimensão e cuidado com a saúde do fio.</p></div>
     <div class="row" style="position:relative"><span class="t">3h a 5h</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div>
    </article>
-   <article class="b b2 gd rv" data-pick="2"><div><h3>Selagem</h3><p style="margin-top:10px">Fios alinhados, sem frizz, com brilho e toque de seda.</p></div><div class="row"><span class="t">2h a 3h</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article>
-   <article class="b b3 rv" data-pick="1"><div><h3>Luzes</h3><p style="margin-top:10px">Pontos de luz que iluminam o rosto.</p></div><div class="row"><span class="t">2h a 4h</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article>
+   <article class="b b2 ph rv" data-pick="2"><img src="img/bob.webp" alt="Cabelo liso com selagem" style="object-position:50% 30%"><div><h3>Selagem</h3><p style="margin-top:10px">Fios alinhados, sem frizz, com brilho e toque de seda.</p></div><div class="row"><span class="t">2h a 3h</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article>
+   <article class="b b3 ph rv" data-pick="1"><img src="img/t-loiro.webp" alt="Luzes loiras"><div><h3>Luzes</h3><p style="margin-top:10px">Pontos de luz que iluminam o rosto.</p></div><div class="row"><span class="t">2h a 4h</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article>
    <article class="b b4 dk rv" style="justify-content:center;text-align:center"><div class="big shine">24h</div><p style="margin:6px auto 0">agenda aberta</p></article>
-   <article class="b b5 rv" data-pick="3"><div><h3>Matização</h3><p style="margin-top:10px">O tom certo, sem amarelar entre uma mecha e outra.</p></div><div class="row"><span class="t">1h</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article>
-   <article class="b b6 rv" data-pick="4"><div><h3>Tratamento</h3><p style="margin-top:10px">Hidratação, nutrição e reconstrução para o loiro forte.</p></div><div class="row"><span class="t">1h</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article>
-   <article class="b b7 dk rv" data-pick="5"><div><h3>Corte e escova</h3><p style="margin-top:10px">O acabamento que valoriza o seu rosto.</p></div><div class="row"><span class="t">1h</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article>
+   <article class="b b5 ph rv" data-pick="3"><img src="img/perola.webp" alt="Loiro pérola matizado"><div><h3>Matização</h3><p style="margin-top:10px">O tom certo, sem amarelar entre uma mecha e outra.</p></div><div class="row"><span class="t">1h</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article>
+   <article class="b b6 ph rv" data-pick="4"><img src="img/t-renda.webp" alt="Loiro tratado com brilho"><div><h3>Tratamento</h3><p style="margin-top:10px">Hidratação, nutrição e reconstrução para o loiro forte.</p></div><div class="row"><span class="t">1h</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article>
+   <article class="b b7 ph rv" data-pick="5"><img src="img/t-brown.webp" alt="Corte com ondas"><div><h3>Corte e escova</h3><p style="margin-top:10px">O acabamento que valoriza o seu rosto.</p></div><div class="row"><span class="t">1h</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div></article>
   </div>
  </div>
+</section>
+
+<section style="padding:0 0 110px">
+ <div class="wrap sh rv" style="margin-bottom:26px"><h2>Resultados<br><span class="it">que falam sozinhos</span></h2><p>Passe o mouse ou o dedo para pausar.</p></div>
+ <div class="gal"><div class="tr" id="gal"></div></div>
 </section>
 
 <section class="sec" id="antes-depois" style="padding-top:0">
@@ -221,8 +250,7 @@ footer{background:var(--ink);color:var(--bg);padding:90px 0 30px;overflow:hidden
   <div class="rv">
    <div class="cmp" id="cmp">
     <div class="side bef"></div><div class="side aft" id="aft"></div>
-    <svg class="hair" viewBox="0 0 200 260" fill="none" aria-hidden="true"><path d="M100 18c-46 0-70 34-70 80 0 50 6 110-6 150h152c-12-40-6-100-6-150 0-46-24-80-70-80Z" fill="rgba(255,255,255,.06)"/><ellipse cx="100" cy="92" rx="34" ry="42" fill="rgba(0,0,0,.18)"/></svg>
-    <span class="tag tl">Antes</span><span class="tag trt">Depois</span>
+        <span class="tag tl">Antes</span><span class="tag trt">Depois</span>
     <div class="knob" id="knob"></div>
    </div>
    <p class="note">Arraste para comparar. Aqui entram as fotos reais de antes e depois das clientes da Layane.</p>
@@ -242,6 +270,8 @@ footer{background:var(--ink);color:var(--bg);padding:90px 0 30px;overflow:hidden
   <div class="tons rv" id="tonsg"></div>
  </div>
 </section>
+
+<section class="band"><img src="img/grupo.webp" alt="Clientes com diferentes tons de loiro"><div class="wrap rv"><h2>Um loiro para<br><span class="it">cada estilo.</span></h2><a href="#agendar" class="pill" style="background:#F1ECE4;color:#0F0D0C">Encontrar o meu</a></div></section>
 
 <section class="sec" id="agendar">
  <div class="wrap book">
@@ -277,7 +307,7 @@ footer{background:var(--ink);color:var(--bg);padding:90px 0 30px;overflow:hidden
 
 <section class="sec" style="padding-top:0">
  <div class="wrap faq">
-  <h2 class="rv">Antes de<br><span class="it" style="font-weight:400">agendar</span></h2>
+  <div class="rv"><h2>Antes de<br><span class="it" style="font-weight:400">agendar</span></h2><img class="faqimg" src="img/duo.webp" alt="Loiro dourado com ondas" loading="lazy"></div>
   <div class="rv">
    <details><summary>Preciso fazer avaliação antes das mechas?</summary><p>Sim. A avaliação mostra o estado do fio e o tom ideal, para o resultado ficar bonito e o cabelo continuar saudável.</p></details>
    <details><summary>Quanto tempo dura o atendimento?</summary><p>Depende do comprimento, do volume e da técnica. Na avaliação a Layane passa o tempo estimado do seu atendimento.</p></details>
@@ -287,6 +317,7 @@ footer{background:var(--ink);color:var(--bg);padding:90px 0 30px;overflow:hidden
  </div>
 </section>
 
+<p class="disc">Protótipo de apresentação. Imagens ilustrativas de referência, a serem substituídas pelas fotos da Layê.</p>
 <footer>
  <div class="wrap">
   <div class="fbig shine">layê</div>
@@ -307,7 +338,9 @@ const WA='5594991327353',$=s=>document.querySelector(s);
 const S=['Mechas','Luzes','Selagem','Matização','Tratamento','Corte e escova'];
 $('#mq').innerHTML=Array(2).fill(['Mechas','Luzes','Selagem','Matização','Platinado','Mel','Dourado','Acinzentado'].map(x=>`<span>${x}</span>`).join('')).join('');
 const T=[['Platinado','gelado e luminoso','linear-gradient(175deg,#D8D3C8,#F4F1EA 55%,#FFFFFF)','#2A2622'],['Pérola','neutro e suave','linear-gradient(175deg,#BBA88C,#E9DDC6 55%,#FAF4E7)','#2A2014'],['Mel','quente e dourado','linear-gradient(175deg,#6B4626,#C9954A 50%,#EFCF92)','#FFF6E6'],['Dourado','solar e vibrante','linear-gradient(175deg,#7A5420,#DDAA4C 50%,#F7DE9C)','#2A1C08'],['Acinzentado','frio e moderno','linear-gradient(175deg,#5D5953,#A8A39A 50%,#DCD8D0)','#16130F'],['Morena iluminada','natural com luz','linear-gradient(175deg,#24170F,#6B4A30 55%,#C59B66)','#FFF2E0'],['Champagne','claro e sofisticado','linear-gradient(175deg,#B49A72,#EAD7B0 55%,#FBF1DC)','#2A1E10']];
-$("#tonsg").innerHTML=T.map(t=>`<div class="ton" style="background:${t[2]};color:${t[3]}"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+const TI={'Platinado':'t-platina','Pérola':'perola','Mel':'caramel','Dourado':'hero','Acinzentado':'t-ash','Morena iluminada':'t-mel','Champagne':'duo'};
+$("#tonsg").innerHTML=T.map(t=>`<div class="ton p" style="background:${t[2]}"><img src="img/${TI[t[0]]}.webp" alt="Loiro ${t[0]}" loading="lazy"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+$('#gal').innerHTML=Array(2).fill(['longo','t-platina','caramel','t-balayage','perola','t-ondas','hero','t-ash','duo','t-mel','t-loiro','bob'].map(n=>`<img src="img/${n}.webp" alt="Resultado de loiro" loading="lazy">`).join('')).join('');
 const tw=()=>$("#tonsg").querySelector('.ton').offsetWidth+14;
 $('#tn').onclick=()=>$("#tonsg").scrollBy({left:tw(),behavior:'smooth'});$('#tp').onclick=()=>$("#tonsg").scrollBy({left:-tw(),behavior:'smooth'});
 /* before/after */
