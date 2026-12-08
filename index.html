@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Janaína Craveiro Saúde e Beleza | Produtos para profissionais da beleza em Parauapebas</title>
+<meta name="claude:search" content="Protótipo de site e mini loja virtual para uma loja de produtos para profissionais da beleza. Catálogo com categorias, busca, sacola de compras e pedido finalizado pelo WhatsApp. Visual rosa e vinho, estilo e-commerce.">
+<meta name="description" content="Loja de produtos para profissionais da beleza em Parauapebas desde 2011. Cílios, sobrancelhas, unhas, depilação e equipamentos. Envio para todo o Pará com frete fixo de R$ 25.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"Janaína Craveiro Saúde e Beleza","description":"Produtos e equipamentos para profissionais da beleza: cílios, sobrancelhas, unhas, depilação e estética. Envio para todo o Pará.","foundingDate":"2011","telephone":"+55 94 99282-8911","address":{"@type":"PostalAddress","streetAddress":"Avenida O, Qd 214, Lt 25, Cidade Jardim","addressLocality":"Parauapebas","addressRegion":"PA","postalCode":"68515-000","addressCountry":"BR"},"openingHours":"Mo-Sa 08:00-18:00","areaServed":"Pará","sameAs":["https://www.instagram.com/janainacraveiro_/"]}
+</script>
+<style>
+:root{--wine:#2B0B1C;--wine2:#4A1230;--pink:#D8146F;--pink2:#F0358C;--blush:#FCE9F1;--cream:#FFF8FA;--line:#F1D3E1;--muted:#7A5A69;--gold:#C79A3B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--wine);background:var(--cream);line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.serif{font-family:Fraunces,Georgia,serif}
+/* topbar */
+.topbar{background:var(--wine);color:#fff;font-size:13px;overflow:hidden;white-space:nowrap}
+.topbar .roll{display:inline-flex;gap:48px;padding:9px 0;animation:roll 30s linear infinite}
+.topbar span b{color:var(--pink2)}
+@keyframes roll{to{transform:translateX(-50%)}}
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,248,250,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;height:74px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand img{width:48px;height:48px;border-radius:50%}
+.brand strong{font-family:Fraunces,serif;font-size:20px;line-height:1.05;display:block}
+.brand small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.search{flex:1;max-width:460px;margin-left:auto;position:relative}
+.search input{width:100%;height:44px;border:1px solid var(--line);border-radius:999px;background:#fff;padding:0 18px 0 44px;font:inherit;font-size:15px;color:var(--wine);outline:none}
+.search input:focus{border-color:var(--pink)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;opacity:.5}
+.icons{display:flex;gap:6px;align-items:center}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;transition:background .2s}
+.ib:hover{background:var(--blush)}
+.ib svg{width:22px;height:22px}
+.cartbtn{background:var(--wine);color:#fff;border-radius:999px;height:44px;padding:0 18px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.cartbtn:hover{background:var(--pink)}
+.cartbtn .n{background:var(--pink2);min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.cartbtn.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.08)}}
+/* hero */
+.hero{padding:56px 0 40px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(216,20,111,.15)}
+.hero h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(40px,5.4vw,70px);line-height:1.02;letter-spacing:-.02em;margin:18px 0 20px}
+.hero h1 em{color:var(--pink);font-style:italic;font-weight:500}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:520px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{height:52px;padding:0 26px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--pink);color:#fff;box-shadow:0 10px 30px rgba(216,20,111,.3)}
+.btn.p:hover{background:var(--wine)}
+.btn.o{border:1.5px solid var(--wine)}
+.btn svg{width:20px;height:20px}
+.stats{display:flex;gap:36px;margin-top:40px}
+.stats b{font-family:Fraunces,serif;font-size:32px;display:block;line-height:1}
+.stats span{font-size:13px;color:var(--muted)}
+.collage{position:relative;height:540px}
+.collage .c{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(43,11,28,.18);background:#fff}
+.collage .c img{width:100%;height:100%;object-fit:cover}
+.collage .c1{width:52%;aspect-ratio:4/5;left:0;top:40px;transform:rotate(-4deg);animation:float 7s ease-in-out infinite}
+.collage .c2{width:50%;aspect-ratio:4/5;right:0;top:0;transform:rotate(3deg);animation:float 8s ease-in-out infinite reverse}
+.collage .c3{width:44%;aspect-ratio:4/5;left:28%;bottom:0;transform:rotate(-1deg);animation:float 6s ease-in-out infinite;z-index:2}
+@keyframes float{50%{translate:0 -10px}}
+.badge{position:absolute;z-index:3;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 14px 34px rgba(43,11,28,.15);display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.25}
+.badge b{display:block;font-size:15px}
+.badge .dot{width:36px;height:36px;border-radius:10px;background:var(--blush);display:grid;place-items:center;color:var(--pink)}
+.badge.b1{left:-10px;bottom:70px}
+.badge.b2{right:-6px;bottom:150px}
+.blob{position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(240,53,140,.16),transparent 65%);right:-140px;top:-80px;z-index:-1}
+/* categories */
+.cats{padding:12px 0 8px}
+.catrow{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:left;transition:.25s}
+.cat:hover,.cat.on{border-color:var(--pink);box-shadow:0 12px 30px rgba(216,20,111,.12);transform:translateY(-3px)}
+.cat .ic{width:46px;height:46px;border-radius:14px;background:var(--blush);display:grid;place-items:center;color:var(--pink)}
+.cat .ic svg{width:24px;height:24px}
+.cat b{font-size:16px}
+.cat span{font-size:13px;color:var(--muted)}
+/* section heads */
+.sec{padding:64px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.sh h2{font-family:Fraunces,serif;font-size:clamp(30px,3.6vw,46px);line-height:1.05;letter-spacing:-.015em}
+.sh h2 em{font-style:italic;color:var(--pink);font-weight:500}
+.sh p{color:var(--muted);max-width:440px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:500}
+.chip.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:.25s}
+.card:hover{box-shadow:0 18px 40px rgba(43,11,28,.1);transform:translateY(-4px)}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:var(--blush);position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.04)}
+.tag{position:absolute;left:12px;top:12px;background:var(--wine);color:#fff;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.tag.hot{background:var(--pink)}
+.card .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .br{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card h3{font-size:16px;font-weight:600;line-height:1.3}
+.card .note{font-size:13px;color:var(--muted)}
+.card .pr{display:flex;align-items:end;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px}
+.price{font-family:Fraunces,serif;font-size:24px;font-weight:700;line-height:1}
+.price small{font-family:Outfit;font-size:12px;font-weight:500;color:var(--muted);display:block;margin-bottom:4px}
+.add{height:42px;padding:0 16px;border-radius:999px;background:var(--pink);color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px;transition:.2s;white-space:nowrap}
+.add:hover{background:var(--wine)}
+.add.alt{background:var(--blush);color:var(--pink)}
+.add.alt:hover{background:var(--wine);color:#fff}
+.add svg{width:16px;height:16px}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted)}
+/* brands */
+.brands{background:var(--wine);color:#fff;padding:34px 0;overflow:hidden}
+.brands p{text-align:center;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#E9A9C7;margin-bottom:18px}
+.mq{display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq .tr{display:flex;gap:56px;padding-right:56px;animation:roll 40s linear infinite;flex-shrink:0}
+.mq:hover .tr{animation-play-state:paused}
+.mq span{font-family:Fraunces,serif;font-size:34px;font-style:italic;white-space:nowrap;opacity:.9}
+.mq span:nth-child(3n){font-family:Outfit;font-style:normal;font-weight:700;letter-spacing:.06em;font-size:28px;text-transform:uppercase}
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;position:relative;overflow:hidden}
+.step .num{font-family:Fraunces,serif;font-style:italic;font-size:80px;line-height:.8;color:var(--blush);position:absolute;right:20px;top:18px}
+.step .ic{width:52px;height:52px;border-radius:16px;background:var(--pink);color:#fff;display:grid;place-items:center;margin-bottom:22px}
+.step .ic svg{width:26px;height:26px}
+.step h3{font-size:20px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15px}
+/* ship */
+.ship{background:linear-gradient(135deg,var(--pink),#A80F57);color:#fff;border-radius:32px;padding:52px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.ship::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:60px solid rgba(255,255,255,.07);right:-120px;bottom:-160px}
+.ship h2{font-family:Fraunces,serif;font-size:clamp(32px,4vw,52px);line-height:1.02}
+.ship .big{font-family:Fraunces,serif;font-size:88px;font-weight:700;line-height:1;margin:10px 0}
+.ship .big small{font-size:28px}
+.ship p{opacity:.9}
+.cities{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.cities span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;font-size:14px}
+/* vip */
+.vip{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vipc{border-radius:28px;padding:40px;position:relative;overflow:hidden}
+.vipc.a{background:var(--wine);color:#fff}
+.vipc.b{background:var(--blush)}
+.vipc h3{font-family:Fraunces,serif;font-size:34px;line-height:1.08;margin-bottom:12px}
+.vipc h3 em{color:var(--pink2)}
+.vipc p{opacity:.85;margin-bottom:24px;max-width:420px}
+.vipc .btn.w{background:#fff;color:var(--wine)}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.about .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about .pics img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.about .pics img:nth-child(2){margin-top:40px}
+.about h2{font-family:Fraunces,serif;font-size:clamp(30px,3.6vw,46px);line-height:1.05;margin:14px 0 18px}
+.about h2 em{color:var(--pink);font-style:italic;font-weight:500}
+.about p{color:var(--muted);margin-bottom:14px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.feats div{display:flex;gap:10px;align-items:center;font-weight:500;font-size:15px}
+.feats svg{width:22px;height:22px;color:var(--pink);flex-shrink:0}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1.3fr;gap:20px}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:22px}
+.vcard h2{font-family:Fraunces,serif;font-size:36px;line-height:1.05}
+.row{display:flex;gap:14px}
+.row .ic{width:44px;height:44px;border-radius:14px;background:var(--blush);color:var(--pink);display:grid;place-items:center;flex-shrink:0}
+.row .ic svg{width:22px;height:22px}
+.row b{display:block}
+.row span{color:var(--muted);font-size:15px}
+.map{border-radius:28px;overflow:hidden;min-height:400px;border:1px solid var(--line)}
+.mapart{position:relative;height:100%;min-height:400px}.mapart svg{position:absolute;inset:0;width:100%;height:100%}.mapcap{position:absolute;left:20px;bottom:20px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 12px 30px rgba(43,11,28,.15)}.mapcap b{display:block}.mapcap span{font-size:13px;color:var(--muted)}.map{display:block}
+/* footer */
+footer{background:var(--wine);color:#fff;padding:56px 0 28px;margin-top:64px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.ft h4{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#E9A9C7;margin-bottom:14px}
+.ft a,.ft p{display:block;opacity:.8;font-size:15px;margin-bottom:8px}
+.ft a:hover{opacity:1;color:var(--pink2)}
+.ft .brand small{color:#E9A9C7}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:22px;font-size:13px;opacity:.6;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(43,11,28,.45);opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100vw);background:var(--cream);z-index:61;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dh h3{font-family:Fraunces,serif;font-size:26px}
+.items{flex:1;overflow:auto;padding:12px 24px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.it img{width:64px;height:80px;object-fit:cover;border-radius:12px}
+.it b{font-size:14px;display:block;line-height:1.3}
+.it span{font-size:13px;color:var(--muted)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fff;margin-top:6px;width:max-content}
+.qty button{width:30px;height:30px;font-size:16px}
+.qty i{font-style:normal;min-width:22px;text-align:center;font-size:14px;font-weight:600}
+.it .rm{font-size:12px;color:var(--muted);text-decoration:underline}
+.df{padding:20px 24px 24px;border-top:1px solid var(--line);background:#fff}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.opt{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;text-align:left}
+.opt.on{border-color:var(--pink);background:var(--blush)}
+.opt b{display:block;font-size:14px}
+.opt span{font-size:12px;color:var(--muted)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.tot b{font-family:Fraunces,serif;font-size:30px}
+.send{width:100%;height:56px;border-radius:999px;background:#1FA855;color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.send:hover{background:#178a45}
+.send svg{width:22px;height:22px}
+.dnote{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.emptyc{text-align:center;padding:60px 10px;color:var(--muted)}
+.emptyc svg{width:54px;height:54px;margin:0 auto 14px;color:var(--line)}
+/* float + toast */
+.wa{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#1FA855;color:#fff;display:grid;place-items:center;z-index:50;box-shadow:0 12px 30px rgba(31,168,85,.4)}
+.wa svg{width:30px;height:30px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:var(--wine);color:#fff;padding:14px 22px;border-radius:999px;font-size:14px;font-weight:500;z-index:70;transition:transform .35s;display:flex;gap:10px;align-items:center}
+.toast.on{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}.catrow{grid-template-columns:repeat(3,1fr)}.ft{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.hero .wrap,.ship,.vip,.about,.visit{grid-template-columns:1fr}.collage{height:440px}.how{grid-template-columns:1fr}.search{display:none}.brand small{display:none}.ship{padding:36px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:12px}.catrow{grid-template-columns:1fr 1fr}.card .pr{flex-direction:column;align-items:stretch}.add{justify-content:center}.price{font-size:20px}.stats{gap:22px}.sec{padding:48px 0}.cartbtn .t{display:none}.hd{gap:10px}.collage{height:400px;margin:0 8px}.collage .c1{left:3%}.badge.b2{display:none}.badge.b1{left:0;bottom:40px}.catrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cat{min-width:150px;scroll-snap-align:start}.chips{flex-wrap:nowrap;overflow-x:auto;width:100%}.chip{flex-shrink:0}.ship .big{font-size:64px}.feats{grid-template-columns:1fr}.ft{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="roll" id="tb"></div></div>
+
+<header>
+ <div class="wrap hd">
+  <a href="#" class="brand"><img src="img/logo.webp" alt="Janaína Craveiro"><div><strong>Janaína Craveiro</strong><small>Saúde e beleza</small></div></a>
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar henna, fio 5D, alicate..."></label>
+  <div class="icons">
+   <a class="ib" href="https://www.instagram.com/janainacraveiro_/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+   <button class="cartbtn" id="openCart"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="t">Sacola</span><span class="n" id="cn">0</span></button>
+  </div>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="blob"></div>
+ <div class="wrap">
+  <div class="rv">
+   <span class="kicker"><i></i>Desde 2011 em Parauapebas</span>
+   <h1>Tudo para quem <em>vive</em> da beleza.</h1>
+   <p class="lead">Cílios, sobrancelhas, unhas, depilação e equipamentos das melhores marcas. Monte sua sacola aqui e finalize o pedido direto no nosso WhatsApp.</p>
+   <div class="ctas">
+    <a href="#produtos" class="btn p">Ver produtos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    <a href="#vip" class="btn o">Entrar no Grupo VIP</a>
+   </div>
+   <div class="stats">
+    <div><b>+15</b><span>anos de mercado</span></div>
+    <div><b>8,7 mil</b><span>seguidoras no Instagram</span></div>
+    <div><b>R$ 25</b><span>frete fixo para o Pará</span></div>
+   </div>
+  </div>
+  <div class="collage rv">
+   <div class="c c1"><img src="img/fio-5d.webp" alt="Fio 5D Fadvan"></div>
+   <div class="c c2"><img src="img/henna-3.webp" alt="Henna Della e Delle"></div>
+   <div class="c c3"><img src="img/alicate-722.webp" alt="Alicate Mundial 722"></div>
+   <div class="badge b1"><div class="dot"><svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><div><b>Envio para todo o Pará</b>Frete fixo R$ 25</div></div>
+   <div class="badge b2"><div class="dot"><svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg></div><div><b>Pix com desconto</b>Preço especial</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="cats">
+ <div class="wrap catrow" id="cats"></div>
+</section>
+
+<section class="sec" id="produtos">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><h2>Os queridinhos <em>das profissionais</em></h2></div>
+   <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="brands">
+ <p>Marcas que você encontra aqui</p>
+ <div class="mq"><div class="tr" id="mq1"></div><div class="tr" aria-hidden="true" id="mq2"></div></div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <div class="sh rv"><h2>Comprar é <em>simples assim</em></h2><p>Sem cadastro e sem complicação. Você escolhe, a gente confirma e envia.</p></div>
+  <div class="how">
+   <div class="step rv"><span class="num">1</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div><h3>Monte sua sacola</h3><p>Navegue pelas categorias e adicione os produtos que você usa no seu atendimento.</p></div>
+   <div class="step rv"><span class="num">2</span><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.6-4.1c-.4-.5-1.1-1.5-1.1-2.9s.7-2 1-2.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c0 .2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6a8.7 8.7 0 0 0 1.6 2 7.9 7.9 0 0 0 2.3 1.4c.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.6.4s0 .8-.1 1.5Z"/></svg></div><h3>Envie pelo WhatsApp</h3><p>Seu pedido chega pronto na nossa equipe, com produtos, quantidades e forma de entrega.</p></div>
+   <div class="step rv"><span class="num">3</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Receba ou retire</h3><p>Pague no Pix e receba em casa em qualquer cidade do Pará, ou retire na loja em Parauapebas.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap">
+ <div class="ship rv">
+  <div>
+   <h2>Do nosso balcão para o seu estúdio, em todo o Pará.</h2>
+   <div class="big"><small>R$ </small>25<small>,00</small></div>
+   <p>Frete fixo direto no seu endereço. Em Parauapebas, retire na loja sem custo.</p>
+  </div>
+  <div class="cities"><span>Marabá</span><span>Canaã dos Carajás</span><span>Curionópolis</span><span>Eldorado do Carajás</span><span>Xinguara</span><span>Redenção</span><span>Tucuruí</span><span>Belém</span><span>Ourilândia do Norte</span><span>Tucumã</span><span>São Félix do Xingu</span><span>Santarém</span><span>e todo o Pará</span></div>
+ </div>
+</section>
+
+<section class="sec" id="vip">
+ <div class="wrap vip">
+  <div class="vipc a rv"><h3>Grupo VIP: ofertas que <em>esgotam</em> antes de chegar no feed.</h3><p>Lançamentos, Black e preços de atacado primeiro para quem está no grupo.</p><a class="btn w" target="_blank" rel="noopener" href="https://wa.me/5594992828911?text=Ol%C3%A1!%20Quero%20entrar%20no%20Grupo%20VIP%20da%20Jana%C3%ADna%20Craveiro.">Quero entrar no grupo</a></div>
+  <div class="vipc b rv"><h3>Compra para o seu estúdio ou salão?</h3><p>Fale com a nossa equipe para condições de atacado, boxes fechados e kits montados para a sua técnica.</p><a class="btn p" target="_blank" rel="noopener" href="https://wa.me/5594992828911?text=Ol%C3%A1!%20Quero%20saber%20das%20condi%C3%A7%C3%B5es%20de%20atacado.">Falar sobre atacado</a></div>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+ <div class="wrap about">
+  <div class="pics rv"><img src="img/canetas.webp" alt="Loja Janaína Craveiro"><img src="img/refectocil.webp" alt="Produtos na loja"></div>
+  <div class="rv">
+   <span class="kicker"><i></i>Quem somos</span>
+   <h2>Mais de 15 anos cuidando de <em>quem cuida da beleza.</em></h2>
+   <p>A Janaína Craveiro Saúde e Beleza nasceu em Parauapebas em 2011 com um propósito claro: levar para as profissionais da região os mesmos produtos que as grandes capitais usam, com preço justo e atendimento de quem entende do assunto.</p>
+   <p>Hoje atendemos lash designers, designers de sobrancelha, manicures, depiladoras e micropigmentadoras em todo o Pará.</p>
+   <div class="feats">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>Produtos originais</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>Atendimento especializado</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>Preço de atacado</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>Envio rápido e seguro</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap visit" id="loja">
+ <div class="vcard rv">
+  <h2>Venha conhecer a loja</h2>
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div><b>Endereço</b><span>Avenida O, Qd 214, Lt 25<br>Cidade Jardim, Parauapebas, PA</span></div></div>
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>Horário</b><span>Segunda a sábado, das 8h às 18h</span></div></div>
+  <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><div><b>WhatsApp</b><span>(94) 99282-8911</span></div></div>
+  <a class="btn p" style="align-self:flex-start" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Avenida+O+Qd+214+Lt+25+Cidade+Jardim+Parauapebas+PA">Como chegar</a>
+ </div>
+ <a class="map rv" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Avenida+O+Qd+214+Lt+25+Cidade+Jardim+Parauapebas+PA"><div class="mapart"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice"><rect width="600" height="400" fill="#FCE9F1"/><g stroke="#fff" stroke-width="18" fill="none"><path d="M-20 120 L620 90"/><path d="M-20 290 L620 320"/><path d="M140 -20 L180 420"/><path d="M420 -20 L380 420"/></g><g stroke="#F6CFE0" stroke-width="6" fill="none"><path d="M-20 200 L620 210"/><path d="M280 -20 L290 420"/><path d="M520 -20 L540 420"/><path d="M40 -20 L60 420"/></g><rect x="200" y="130" width="70" height="60" rx="8" fill="#F6CFE0"/><rect x="310" y="230" width="60" height="50" rx="8" fill="#F6CFE0"/><rect x="440" y="140" width="80" height="55" rx="8" fill="#F6CFE0"/><circle cx="300" cy="215" r="60" fill="rgba(216,20,111,.12)"/><path d="M300 120c-30 0-52 22-52 50 0 38 52 92 52 92s52-54 52-92c0-28-22-50-52-50z" fill="#D8146F"/><circle cx="300" cy="170" r="18" fill="#fff"/></svg><div class="mapcap"><b>Cidade Jardim, Parauapebas</b><span>Toque para abrir no Google Maps</span></div></div></a>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="ft">
+   <div><a href="#" class="brand" style="opacity:1"><img src="img/logo.webp" alt=""><div><strong>Janaína Craveiro</strong><small>Saúde e beleza</small></div></a><p style="margin-top:16px">Produtos e equipamentos para profissionais da beleza. Parauapebas para todo o Pará.</p></div>
+   <div><h4>Categorias</h4><div id="fcats"></div></div>
+   <div><h4>Atendimento</h4><a href="https://wa.me/5594992828911" target="_blank" rel="noopener">WhatsApp (94) 99282-8911</a><a href="https://www.instagram.com/janainacraveiro_/" target="_blank" rel="noopener">@janainacraveiro_</a><p>Seg a sáb, 8h às 18h</p></div>
+   <div><h4>Loja</h4><p>Avenida O, Qd 214, Lt 25</p><p>Cidade Jardim, Parauapebas, PA</p><p>CEP 68515-000</p></div>
+  </div>
+  <div class="copy"><span>© 2026 Janaína Craveiro Saúde e Beleza</span><span>Preços sujeitos a alteração. Imagens ilustrativas.</span></div>
+ </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5594992828911?text=Ol%C3%A1!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.6-4.1c-.4-.5-1.1-1.5-1.1-2.9s.7-2 1-2.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c0 .2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6a8.7 8.7 0 0 0 1.6 2 7.9 7.9 0 0 0 2.3 1.4c.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.6.4s0 .8-.1 1.5Z"/></svg></a>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Sacola">
+ <div class="dh"><h3>Sua sacola</h3><button class="ib" id="closeCart" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="items" id="items"></div>
+ <div class="df" id="df">
+  <div class="opts" id="opts"></div>
+  <div class="tot"><span>Total</span><b id="tot">R$ 0,00</b></div>
+  <a class="send" id="send" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.6-4.1c-.4-.5-1.1-1.5-1.1-2.9s.7-2 1-2.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c0 .2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6a8.7 8.7 0 0 0 1.6 2 7.9 7.9 0 0 0 2.3 1.4c.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.6.4s0 .8-.1 1.5Z"/></svg>Finalizar pelo WhatsApp</a>
+  <p class="dnote">Pagamento no Pix. A equipe confirma estoque e envio na conversa.</p>
+ </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA='5594992828911';
+const CATS=[
+ {id:'cilios',n:'Cílios',d:'Fios, colas e acessórios',i:'<path d="M3 12c4-5 14-5 18 0"/><path d="M6 9 4.5 6M10 8 9.5 4.5M14 8l.5-3.5M18 9l1.5-3"/>'},
+ {id:'sobrancelhas',n:'Sobrancelhas',d:'Henna, tintura e pinças',i:'<path d="M3 13c3-4 9-5 18-2"/><path d="M4 17c3-2 8-3 14-1"/>'},
+ {id:'unhas',n:'Unhas',d:'Alicates e preparadores',i:'<path d="M8 21V10a4 4 0 0 1 8 0v11"/><path d="M8 14h8"/>'},
+ {id:'depilacao',n:'Depilação',d:'Ceras e roll-on',i:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M12 14v7M9 21h6"/>'},
+ {id:'pele',n:'Pele e estética',d:'Clareadores e skincare',i:'<circle cx="12" cy="12" r="8"/><path d="M9 10h.01M15 10h.01M9 15c1.5 1.2 4.5 1.2 6 0"/>'},
+ {id:'equip',n:'Equipamentos',d:'Lixadeiras e mobiliário',i:'<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 18v3M16 18v3M8 10h8"/>'}
+];
+const P=[
+ {id:'fio-5d',n:'Fio 5D',b:'Fadvan',c:'cilios',p:29.90,u:'caixa',note:'Box com 10 caixas por R$ 299,00. Numerações 7 a 13.',t:'Mais vendido'},
+ {id:'fio-4dw',n:'Fio 4DW',b:'Fadvan',c:'cilios',p:28.90,u:'caixa',note:'Box com 10 caixas por R$ 289,00'},
+ {id:'fio-3dw',n:'Fio 3DW',b:'Fadvan',c:'cilios',p:27.95,u:'caixa',note:'Box com 10 caixas por R$ 279,50 no Pix'},
+ {id:'fio-yy',n:'Fio YY/2D',b:'Fadvan',c:'cilios',p:14.90,u:'caixa',note:'Box com 10 caixas por R$ 149,00',t:'Oferta'},
+ {id:'cilios-2d',n:'Cílios 2D',b:'Fadvan',c:'cilios',p:21.90,u:'caixa'},
+ {id:'cola-one',n:'Cola ONE para extensão de cílios',b:'Cherry Lash',c:'cilios',p:49.90,u:'unidade',note:'Valor para pagamento no Pix'},
+ {id:'escovinhas',n:'Escovinhas para extensão de cílios',b:'Atacado',c:'cilios',p:9.90,u:'pacote',note:'4 pacotes por R$ 31,60. 8 por R$ 47,20.'},
+ {id:'adesivo-oxe',n:'Adesivo Ôxe',b:'Beautify',c:'cilios',p:null,note:'Secagem de 0,3 a 1 segundo'},
+ {id:'lash-lifting',n:'Kit Lash Lifting e Brow Lamination',b:'Beautify',c:'cilios',p:null,t:'Novidade'},
+ {id:'roll-on',n:'Kit Lash Gel',b:'We Bella',c:'cilios',p:null},
+ {id:'henna-15',n:'Henna para sobrancelhas 1,5g',b:'Della & Delle',c:'sobrancelhas',p:28.90,u:'unidade',note:'Preto, castanho escuro, médio e claro'},
+ {id:'henna-3',n:'Henna para sobrancelhas 3g',b:'Della & Delle',c:'sobrancelhas',p:39.90,u:'unidade',note:'Preto, castanho escuro, médio e claro'},
+ {id:'espuma',n:'Espuma de limpeza para sobrancelha',b:'Della & Delle',c:'sobrancelhas',p:39.90,u:'unidade'},
+ {id:'refectocil',n:'Tintura e oxidante',b:'RefectoCil',c:'sobrancelhas',p:null},
+ {id:'pincas-klass',n:'Pinças profissionais',b:'Klass Vough',c:'sobrancelhas',p:null},
+ {id:'pincas-staleks',n:'Pinças Expert para cílios',b:'Staleks',c:'cilios',p:null,note:'3 modelos para cada técnica'},
+ {id:'alicate-722',n:'Alicate de cutícula 722',b:'Mundial',c:'unhas',p:42.90,u:'unidade'},
+ {id:'alicate-777',n:'Alicate de cutícula 777',b:'Mundial',c:'unhas',p:34.90,u:'unidade'},
+ {id:'alicate-522',n:'Alicate de cutícula 522',b:'Mundial',c:'unhas',p:26.90,u:'unidade'},
+ {id:'dafu',n:'Preparadores de unha',b:'Dafu',c:'unhas',p:19.90,u:'unidade',note:'Base coat, pH balancing e top coat'},
+ {id:'repos',n:'Kit espátula + Repos 500ml',b:'Repos',c:'unhas',p:38.80,u:'kit'},
+ {id:'bella',n:'Cera depilatória',b:'Bella',c:'depilacao',p:41.90,u:'unidade',note:'Melancia, pink pitaya, algodão doce, açaí e natural'},
+ {id:'tutti',n:'Cera roll-on',b:'Tutti Depil',c:'depilacao',p:null},
+ {id:'panela-cera',n:'Aquecedor de cera',b:'Mega Bella',c:'depilacao',p:null},
+ {id:'clareador',n:'Kit clareador profissional',b:'Patrícia Lobo',c:'pele',p:158.00,u:'kit',note:'Pó descolorante + OX 40 ou 50'},
+ {id:'raavi',n:'Linha facial profissional',b:'Raavi',c:'pele',p:null},
+ {id:'nail-drill',n:'Lixadeira Nail Drill Store Power',b:'Store Power',c:'equip',p:249.90,u:'unidade',note:'Até 45.000 rpm, portátil'},
+ {id:'aspirador',n:'Aspirador de pó 3 em 1',b:'Kaisa',c:'equip',p:649.00,u:'unidade',t:'Premium'},
+ {id:'mocho',n:'Cadeira mocho com encosto',b:'Mocho',c:'equip',p:350.00,u:'unidade'},
+ {id:'canetas',n:'Máquinas para micropigmentação',b:'Linha profissional',c:'equip',p:null}
+];
+const BRANDS=['Fadvan','Della & Delle','Beautify','Kaisa','Mundial','Staleks','Patrícia Lobo','Cherry Lash','Dafu','Bella','Tutti Depil','Raavi','RefectoCil','Klass Vough','UZE Nails','We Bella'];
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const $=s=>document.querySelector(s);
+let cat='todos',q='',cart={},ship='retirada';
+try{cart=JSON.parse(localStorage.getItem('jc_cart')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('jc_cart',JSON.stringify(cart))}catch(e){}};
+
+$('#tb').innerHTML=Array(2).fill(['<span>Frete fixo de <b>R$ 25</b> para todo o Pará</span>','<span>Retirada grátis na loja em Parauapebas</span>','<span>Preço especial no <b>Pix</b></span>','<span>Seg a sáb, 8h às 18h</span>','<span>Entre no <b>Grupo VIP</b> e receba as ofertas primeiro</span>'].join('')).join('');
+$('#mq1').innerHTML=$('#mq2').innerHTML=BRANDS.map(b=>`<span>${b}</span>`).join('');
+const ico=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${i}</svg>`;
+$('#cats').innerHTML=CATS.map(c=>`<button class="cat" data-c="${c.id}"><div class="ic">${ico(c.i)}</div><b>${c.n}</b><span>${c.d}</span></button>`).join('');
+$('#fcats').innerHTML=CATS.map(c=>`<a href="#produtos" data-c="${c.id}">${c.n}</a>`).join('');
+$('#chips').innerHTML=[{id:'todos',n:'Todos'},...CATS].map(c=>`<button class="chip" data-c="${c.id}">${c.n}</button>`).join('');
+document.querySelectorAll('[data-c]').forEach(el=>el.addEventListener('click',()=>{cat=el.dataset.c;render();if(!el.classList.contains('chip'))$('#produtos').scrollIntoView()}));
+$('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();if(q)cat='todos';render();});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')$('#produtos').scrollIntoView()});
+
+function render(){
+ document.querySelectorAll('.chip,.cat').forEach(el=>el.classList.toggle('on',el.dataset.c===cat&&(el.classList.contains('chip')||cat!=='todos')));
+ const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const list=P.filter(p=>(cat==='todos'||p.c===cat)&&(!q||norm(p.n+' '+p.b).includes(norm(q))));
+ $('#grid').innerHTML=list.length?list.map(p=>`<article class="card">
+  <div class="ph"><img loading="lazy" src="img/${p.id}.webp" alt="${p.n} ${p.b}">${p.t?`<span class="tag ${p.t==='Oferta'||p.t==='Mais vendido'?'hot':''}">${p.t}</span>`:''}</div>
+  <div class="bd"><span class="br">${p.b}</span><h3>${p.n}</h3>${p.note?`<span class="note">${p.note}</span>`:''}
+  <div class="pr">${p.p!=null?`<div class="price"><small>por ${p.u}</small>${brl(p.p)}</div><button class="add" data-a="${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Adicionar</button>`
+  :`<div class="price"><small>sob consulta</small>Consulte</div><a class="add alt" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Olá! Vi no site e quero saber o preço de: '+p.n+' ('+p.b+')')}">Pedir preço</a>`}</div></div></article>`).join(''):'<p class="empty">Nenhum produto encontrado. Chame a gente no WhatsApp que buscamos para você.</p>';
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>add(b.dataset.a));
+ obs();
+}
+function add(id){cart[id]=(cart[id]||0)+1;save();paint();const p=P.find(x=>x.id===id);toast(`${p.n} na sacola`);const cb=$('#openCart');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');}
+const SHIP={retirada:{n:'Retirar na loja',d:'Parauapebas, sem custo',v:0},local:{n:'Entrega em Parauapebas',d:'Valor combinado no WhatsApp',v:0},para:{n:'Envio para o Pará',d:'Frete fixo para qualquer cidade',v:25}};
+function paint(){
+ const ids=Object.keys(cart).filter(k=>cart[k]>0);
+ const count=ids.reduce((s,k)=>s+cart[k],0);
+ $('#cn').textContent=count;
+ if(!ids.length){$('#items').innerHTML=`<div class="emptyc">${ico('<path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/>')}<p>Sua sacola está vazia.<br>Que tal começar pelos fios Fadvan?</p></div>`;$('#df').style.display='none';return}
+ $('#df').style.display='';
+ $('#items').innerHTML=ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="it"><img src="img/${id}.webp" alt=""><div><b>${p.n}</b><span>${p.b} · ${brl(p.p)}</span><div class="qty"><button data-m="${id}">−</button><i>${cart[id]}</i><button data-pl="${id}">+</button></div></div><div style="text-align:right"><b>${brl(p.p*cart[id])}</b><button class="rm" data-r="${id}">remover</button></div></div>`}).join('');
+ $('#opts').innerHTML=Object.entries(SHIP).map(([k,s])=>`<button class="opt ${ship===k?'on':''}" data-s="${k}"><div><b>${s.n}</b><span>${s.d}</span></div><strong>${s.v?brl(s.v):(k==='local'?'A combinar':'Grátis')}</strong></button>`).join('');
+ const sub=ids.reduce((s,k)=>s+P.find(x=>x.id===k).p*cart[k],0);
+ $('#tot').textContent=brl(sub+SHIP[ship].v);waMsg();
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{cart[b.dataset.m]--;save();paint()});
+ document.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{cart[b.dataset.pl]++;save();paint()});
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{delete cart[b.dataset.r];save();paint()});
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ship=b.dataset.s;paint()});
+}
+function waMsg(){
+ const ids=Object.keys(cart).filter(k=>cart[k]>0);
+ const sub=ids.reduce((s,k)=>s+P.find(x=>x.id===k).p*cart[k],0);
+ let m='Olá! Fiz meu pedido pelo site:\n\n';
+ ids.forEach(k=>{const p=P.find(x=>x.id===k);m+=`• ${cart[k]}x ${p.n} (${p.b}): ${brl(p.p*cart[k])}\n`});
+ m+=`\nSubtotal: ${brl(sub)}\nEntrega: ${SHIP[ship].n}${SHIP[ship].v?' ('+brl(SHIP[ship].v)+')':''}\n*Total: ${brl(sub+SHIP[ship].v)}*\n\nPagamento no Pix. Pode confirmar o estoque?`;
+ $('#send').href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+}
+const open=v=>{$('#drawer').classList.toggle('on',v);$('#ov').classList.toggle('on',v)};
+$('#openCart').onclick=()=>open(true);$('#closeCart').onclick=()=>open(false);$('#ov').onclick=()=>open(false);
+let tt;function toast(t){const el=$('#toast');el.innerHTML=`<svg width="18" viewBox="0 0 24 24" fill="none" stroke="#F0358C" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>${t}`;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)}
+let io;function obs(){io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el))}
+render();paint();
+</script>
+</body>
+</html>
